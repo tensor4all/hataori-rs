@@ -59,7 +59,7 @@ RS
 cargo check --quiet --manifest-path "$rayon_case/Cargo.toml"
 
 mpi_case=$(make_crate mpi_boundary '"mpi"' 'mpi-upstream = { package = "mpi", version = "=0.8.1", default-features = false }
-serde = { version = "=1.0.229", features = ["derive"] }')
+serde = { version = "=1.0.230", features = ["derive"] }')
 cat >"$mpi_case/src/main.rs" <<'RS'
 use mpi_upstream::traits::*;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
