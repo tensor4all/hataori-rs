@@ -340,9 +340,9 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "elem-simd-math"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65415f59a2c217e1dc0751f797d846cce75df0049faf4f456cfd26ed4138c5b1"
+checksum = "56e65152abe429db9028b2eb4338e1fa20a8e35322545d97a7615eebd58139fc"
 dependencies = [
  "fearless_simd",
 ]
@@ -1188,6 +1188,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "strided-nn"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0f42043b488297573d75670086c5fa07e8130a7e037db1913b6ae2d50b184363"
+dependencies = [
+ "elem-simd-math",
+ "pulp",
+ "strided-basic",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "strided-perm"
 version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1472,14 +1484,17 @@ checksum = "6b395b26ac2fec56ff01ff2fd7bf727c9022c38a4aa2a9c2ef3e3572af8d2286"
 dependencies = [
  "colmat",
  "cpueinsum",
+ "elem-simd-math",
  "libm",
  "lru",
  "num-complex",
  "num-traits",
  "strided-basic",
  "strided-kernel",
+ "strided-nn",
  "tenferro-core-ops",
  "tenferro-cpu-basic",
+ "tenferro-cpu-fused",
  "tenferro-internal-cpu-kernels",
  "tenferro-runtime",
  "tenferro-tensor",
@@ -1497,6 +1512,21 @@ dependencies = [
  "num-complex",
  "num-traits",
  "strided-basic",
+ "tenferro-tensor",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "tenferro-cpu-fused"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "25fb4848e3a47fe891d6d67238bb7bf8e8f79f4ebfcdc342fe36831172b018ca"
+dependencies = [
+ "num-complex",
+ "num-traits",
+ "strided-basic",
+ "strided-fused",
+ "tenferro-cpu-basic",
  "tenferro-tensor",
  "thiserror 2.0.21",
 ]

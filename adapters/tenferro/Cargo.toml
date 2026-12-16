@@ -12,9 +12,9 @@ mpi = ["hataori/mpi", "dep:mpi-upstream"]
 [dependencies]
 hataori = { path = "../..", features = ["rayon"] }
 mpi-upstream = { package = "mpi", version = "=0.8.1", default-features = false, optional = true }
-# tenferro-cpu has one CPU provider since tenferro-rs#2609 dropped the vendor
-# BLAS/LAPACK providers, so there is no provider feature to select or forward.
-tenferro-cpu = { version = "=0.14.0", default-features = false }
+# The default `full` feature retains the dtype and operation families that
+# were unconditional in the git dependency.
+tenferro-cpu = "=0.14.0"
 
 [dev-dependencies]
 tenferro-tensor = "=0.14.0"
