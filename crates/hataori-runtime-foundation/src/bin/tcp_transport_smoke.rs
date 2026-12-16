@@ -129,15 +129,19 @@ fn main() {
                         assert!(Instant::now() < deadline, "TCP smoke timed out");
                         thread::yield_now();
                     }
-                    driver
-                        .shutdown(&mut events, Duration::from_secs(5))
-                        .unwrap();
-                    assert_eq!(driver.stats().retained_bytes(), 0);
+                    (driver, events)
                 })
             })
             .collect();
-        for join in joins {
-            join.join().unwrap();
+        // Local send completion does not mean the peer has received the ACK.
+        // Keep both drivers alive until both progress loops have finished.
+        let drivers: Vec<_> = joins.into_iter().map(|join| join.join()).collect();
+        for result in drivers {
+            let (mut driver, mut events) = result.unwrap();
+            driver
+                .shutdown(&mut events, Duration::from_secs(5))
+                .unwrap();
+            assert_eq!(driver.stats().retained_bytes(), 0);
         }
     });
 }
