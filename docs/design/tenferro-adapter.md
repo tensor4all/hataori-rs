@@ -20,18 +20,14 @@ tensor reconstruction stay outside this change.
 
 - local `hataori` with `rayon` enabled (for the `Lanes` contract and
   `pmap_lanes`);
-- `tenferro-cpu` (default features off) at exactly `2bd44458`, the tenferro-rs
-  `main` commit that merged the compiler metadata repair of tenferro-rs#2678. Since
-  tenferro-rs#2609 dropped the vendor BLAS/LAPACK providers, tenferro-cpu has a
-  single CPU provider and no provider feature, so the adapter neither selects
-  nor forwards one;
-- `tenferro-tensor` as a **dev-dependency only**: the adapter itself names no
+- `tenferro-cpu` 0.14.0 from crates.io, with the default `full` feature to
+  retain the dtype and operation families previously enabled unconditionally;
+- `tenferro-tensor` 0.14.0 as a **dev-dependency only**: the adapter itself names no
   tensor type, and only its tests and example build real tensors;
 - an optional `mpi` feature (`hataori/mpi` plus upstream `mpi`) used only by the
   `pmap_lanes` world-size-1 smoke example.
 
-The adapter declares `rust-version = "1.96"`, matching the pinned tenferro-rs
-workspace. It adds no Rayon handle, pool handle, tensor4all crate, or MPI
+The adapter declares `rust-version = "1.96"`, matching the tenferro 0.14.0 release. It adds no Rayon handle, pool handle, tensor4all crate, or MPI
 backend to ordinary Hataori builds; the root package's opt-in `tenferro` example
 feature is separate and outside the Rust 1.85 core matrix.
 
@@ -186,10 +182,8 @@ declared CPU set, and placement belongs to the caller.
 `scripts/check-tenferro.sh` is the single entry point. It proves:
 
 - core default and `rayon` trees still contain no tenferro or tensor4all crate;
-- the adapter tree carries exactly the pinned tenferro revision and no
-  tensor4all package, and both pinned tenferro crates are checked through
-  `cargo metadata` (`tenferro-tensor` arrives through `tenferro-cpu` and as the
-  adapter's own dev-dependency);
+- `cargo metadata` verifies one crates.io 0.14.0 resolution per tenferro
+  package and no tensor4all package;
 - `cargo test -p hataori-tenferro` proves, with two engines of different worker
   counts: known-value tenferro operations through `map_in_lanes(TenferroLanes)`
   (every item once, input order preserved), lane `i` lent engine `i` on a

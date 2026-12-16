@@ -5,8 +5,6 @@ root_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root_dir"
 export BINDGEN_EXTRA_CLANG_ARGS=${BINDGEN_EXTRA_CLANG_ARGS:-"-I$(gcc -print-file-name=include)"}
 
-pin=2bd44458b819afe7eab2d71bbb97166c59fd4e1a
-
 # Every stage runs in its own process group under a short watchdog. A cold
 # tenferro dependency build does not fit one window, so `bounded` re-runs the
 # same command: cargo resumes from its own cache, each attempt is independently
@@ -52,17 +50,7 @@ for features in "" rayon; do
     fi
 done
 
-# The adapter tree must carry the exact pinned tenferro revision, and it must
-# not pull any tensor4all crate. tenferro-tensor arrives both through
-# tenferro-cpu and as the adapter's own dev-dependency for tests and examples.
-adapter_tree=$(bounded 30 cargo tree -p hataori-tenferro --prefix none)
-for name in tenferro-cpu tenferro-tensor; do
-    if ! grep -Eq "^${name} v[0-9][^ ]* \(https://github\.com/tensor4all/tenferro-rs\?rev=${pin}#[0-9a-f]+\)( \(\*\))?$" <<<"$adapter_tree"; then
-        echo "check-tenferro: ${name} is not pinned to ${pin}" >&2
-        exit 1
-    fi
-done
-
+# Check the release and source for the entire resolved tenferro family.
 metadata=$(mktemp)
 trap 'rm -f "$metadata"' EXIT
 bounded 30 cargo metadata --format-version 1 >"$metadata"
@@ -73,15 +61,23 @@ import sys
 with open(sys.argv[1], encoding="utf-8") as stream:
     packages = json.load(stream)["packages"]
 
-by_name = {package["name"]: package for package in packages}
-if "hataori-tenferro" not in by_name:
-    raise SystemExit("check-tenferro: missing package hataori-tenferro")
+required = {"hataori-tenferro", "tenferro-cpu", "tenferro-tensor"}
+missing = required - {package["name"] for package in packages}
+if missing:
+    raise SystemExit(f"check-tenferro: missing packages: {', '.join(sorted(missing))}")
 
-pin = "2bd44458b819afe7eab2d71bbb97166c59fd4e1a"
-for name in ("tenferro-cpu", "tenferro-tensor"):
-    source = by_name[name].get("source") or ""
-    if f"rev={pin}" not in source or not source.endswith(f"#{pin}"):
-        raise SystemExit(f"check-tenferro: {name} is not pinned to {pin}: {source}")
+seen = set()
+for package in packages:
+    name = package["name"]
+    if name != "tenferro" and not name.startswith("tenferro-"):
+        continue
+    if name in seen:
+        raise SystemExit(f"check-tenferro: multiple resolutions of {name}")
+    seen.add(name)
+    if (package["version"], package["source"]) != (
+        "0.14.0", "registry+https://github.com/rust-lang/crates.io-index"
+    ):
+        raise SystemExit(f"check-tenferro: expected {name} 0.14.0 from crates.io: {package['id']}")
 
 for package in packages:
     if package["name"] == "tensor4all" or package["name"].startswith("tensor4all-"):
