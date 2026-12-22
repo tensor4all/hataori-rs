@@ -48,7 +48,7 @@ contain no tenferro or tensor4all crate (enforced by `scripts/check-core.sh`
 and `scripts/check-tenferro.sh`), and the opt-in `tenferro` example feature is
 built and run by `scripts/check-tutorial-examples.sh`, which builds and runs
 the Mandelbrot examples with the `tenferro` feature. The tenferro-only
-`hataori-tenferro` adapter is pinned to the crates.io tenferro 0.14.0 release and
+`hataori-tenferro` adapter is pinned to the crates.io tenferro 0.16.0 release and
 binds Hataori lanes to caller-held tenferro engines ([adapter design](design/tenferro-adapter.md));
 Phase 20b adds tensor4all contexts and reconstruction after tensor4all-rs#663.
 

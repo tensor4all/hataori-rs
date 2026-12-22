@@ -20,14 +20,14 @@ tensor reconstruction stay outside this change.
 
 - local `hataori` with `rayon` enabled (for the `Lanes` contract and
   `pmap_lanes`);
-- `tenferro-cpu` 0.14.0 from crates.io, with the default `full` feature to
+- `tenferro-cpu` 0.16.0 from crates.io, with the default `full` feature to
   retain the dtype and operation families previously enabled unconditionally;
-- `tenferro-tensor` 0.14.0 as a **dev-dependency only**: the adapter itself names no
+- `tenferro-tensor` 0.16.0 as a **dev-dependency only**: the adapter itself names no
   tensor type, and only its tests and example build real tensors;
 - an optional `mpi` feature (`hataori/mpi` plus upstream `mpi`) used only by the
   `pmap_lanes` world-size-1 smoke example.
 
-The adapter declares `rust-version = "1.96"`, matching the tenferro 0.14.0 release. It adds no Rayon handle, pool handle, tensor4all crate, or MPI
+The adapter declares `rust-version = "1.96"`, matching the tenferro 0.16.0 release. It adds no Rayon handle, pool handle, tensor4all crate, or MPI
 backend to ordinary Hataori builds; the root package's opt-in `tenferro` example
 feature is separate and outside the Rust 1.85 core matrix.
 
@@ -182,7 +182,7 @@ declared CPU set, and placement belongs to the caller.
 `scripts/check-tenferro.sh` is the single entry point. It proves:
 
 - core default and `rayon` trees still contain no tenferro or tensor4all crate;
-- `cargo metadata` verifies one crates.io 0.14.0 resolution per tenferro
+- `cargo metadata` verifies one crates.io 0.16.0 resolution per tenferro
   package and no tensor4all package;
 - `cargo test -p hataori-tenferro` proves, with two engines of different worker
   counts: known-value tenferro operations through `map_in_lanes(TenferroLanes)`
