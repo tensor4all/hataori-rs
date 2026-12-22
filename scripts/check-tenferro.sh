@@ -75,9 +75,9 @@ for package in packages:
         raise SystemExit(f"check-tenferro: multiple resolutions of {name}")
     seen.add(name)
     if (package["version"], package["source"]) != (
-        "0.14.0", "registry+https://github.com/rust-lang/crates.io-index"
+        "0.16.0", "registry+https://github.com/rust-lang/crates.io-index"
     ):
-        raise SystemExit(f"check-tenferro: expected {name} 0.14.0 from crates.io: {package['id']}")
+        raise SystemExit(f"check-tenferro: expected {name} 0.16.0 from crates.io: {package['id']}")
 
 for package in packages:
     if package["name"] == "tensor4all" or package["name"].startswith("tensor4all-"):
