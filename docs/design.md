@@ -40,7 +40,7 @@ The default build is standard-library-only. P0 keeps one crate with optional fea
 | `rsmpi-rt` | [`tensor4all/rsmpi-rt`](https://github.com/tensor4all/rsmpi-rt) as package `mpi`, plus `serde` and `bincode` |
 | `bitcode` | `bitcode` as an alternative payload codec; requires `mpi` or `rsmpi-rt` |
 | Linux managed affinity | `libc` |
-| `tenferro` | `tenferro-tensor` (pinned git revision), used only by the Mandelbrot examples under `examples/`; requires Rust >= 1.96 because the pinned tenferro-rs workspace sets `rust-version = "1.96"`, so it is excluded from the Rust 1.85 feature matrix |
+| `tenferro` | `tenferro-tensor` (pinned to the crates.io 0.16.0 release), used only by the Mandelbrot examples under `examples/`; requires Rust >= 1.96 because tenferro 0.16.0 sets `rust-version = "1.96"`, so it is excluded from the Rust 1.85 feature matrix |
 
 Optional integration stays in separate workspace crates so those dependency
 trees never enter ordinary Hataori builds; the default, `rayon`, and MPI trees
