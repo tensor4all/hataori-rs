@@ -129,9 +129,9 @@ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
 
 [[package]]
 name = "cbrng"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7795562d972e412be72ac20974a0073a2992381e712de86510b15135b71b0218"
+checksum = "c2807615c7f32a7866e3687aa292bc9e694351381127012fce1b487be6938171"
 
 [[package]]
 name = "cc"
@@ -1486,18 +1486,18 @@ dependencies = [
 
 [[package]]
 name = "tenferro-core-ops"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b694da038aea5997b39c8701b47207f079484a1710f4416cbdcd0c410dcdcc20"
+checksum = "8dd8d0a21c240f6258fc7289c178b2e7e49a1181195ab4c7d550dbf8fb5ef17a"
 dependencies = [
  "cbrng",
 ]
 
 [[package]]
 name = "tenferro-cpu"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdd98aa106f5da1e4156c6382cd0ea09fc779466fd6a483798a7570a5d81ee8d"
+checksum = "583abc6f5bbf3498543f312d180f611ca29185ef9c9337bb7510628981d991fa"
 dependencies = [
  "cbrng",
  "colmat",
@@ -1507,6 +1507,7 @@ dependencies = [
  "lru",
  "num-complex",
  "num-traits",
+ "pulp",
  "strided-basic",
  "strided-kernel",
  "strided-nn",
@@ -1523,9 +1524,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-cpu-basic"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1939c3d4d961e447734e2095cb44fda6dd3c5fd594ae34654b4350976a53604e"
+checksum = "6423a63c9a0f1cbac4af938e6611cecdf730437ea4d9d9d80d9b53aeec436e57"
 dependencies = [
  "hostbuf",
  "num-complex",
@@ -1537,9 +1538,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-cpu-fused"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af4c6c163d65525263fe0768f10dbf5037ff4c931f09966e8e899992a456e92e"
+checksum = "b1cde9c2b93259de9c2344b82c81aa83bc4d6e00bfd267d4f2a67834a408dc5b"
 dependencies = [
  "num-complex",
  "num-traits",
@@ -1552,9 +1553,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-internal-cpu-kernels"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c04d306a01798cd198634e85759c51a8afbf45aaf97d858d4f31cc28d419700e"
+checksum = "8de60eb3448402bf4ffdf023a1e0d1175ac364dc24c8737661c91f59029ffc8b"
 dependencies = [
  "num-complex",
  "num-traits",
@@ -1568,9 +1569,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-internal-extension-macros"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a612c0081c6287709d33cce08af82c1a220e5d6e9e2c2cc1d71e8f3b9c2095a"
+checksum = "e7cf661a353a7d7e153b5333abc452bed2ed7c062ec437fdcf0fdf0e17ebf005"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1579,9 +1580,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-internal-ops"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6aed32d87f8d62570427c07260de895b1fb8f7fb9a60f7294511a67e8e412176"
+checksum = "231d463350c6cb2273061615c75e2c8830c63469d9fc8bb487c02192a1163023"
 dependencies = [
  "computegraph",
  "num-complex",
@@ -1593,9 +1594,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-runtime"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e4a83b669cb67fe2cece2d1534b85bf0b911426c2dec86192af9370ac5ccbd3"
+checksum = "af8c22e48d6e24fddbe8a74f64fb7a94cb0ebb3daba15f4c246accc404e36076"
 dependencies = [
  "computegraph",
  "lru",
@@ -1611,9 +1612,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-tensor"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "800b08be3943d7b88be8fc92fe813faa027949cb95a530c6f2c5370dd507c125"
+checksum = "3dc6a60c0758b9fcca723db0da85c1afd82638893d68302186f5557c917e55e5"
 dependencies = [
  "hostbuf",
  "num-complex",
@@ -1626,9 +1627,9 @@ dependencies = [
 
 [[package]]
 name = "tenferro-tensor-core"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6fc7fa7c37fe38e35547b84c80c6f0caa911939c2634e9c6bd004c0527b4aecc"
+checksum = "77631aefc34e858fb9fd561b5df59da9ee0b3a3d9848faa2a4b1e9ceefdb55d8"
 dependencies = [
  "num-complex",
  "strided-view",

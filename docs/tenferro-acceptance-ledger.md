@@ -9,8 +9,8 @@ scripts/check-tenferro.sh
 | Contract | Evidence |
 |---|---|
 | Core default and Rayon builds contain no tenferro/tensor4all | root `cargo tree` assertions |
-| Adapter pins crates.io tenferro 0.16.0 (caller-held engines, no sessions) and contains no tensor4all | `cargo metadata` version and source assertions |
-| Core retains Rust 1.85; adapter declares `rust-version = "1.96"` matching tenferro 0.16.0 | `check-tenferro.sh` runs `cargo +1.85.0 check` for core only; the adapter is checked on current stable, and no separate 1.96 toolchain check exists |
+| Adapter pins crates.io tenferro 0.17.0 (caller-held engines, no sessions) and contains no tensor4all | `cargo metadata` version and source assertions |
+| Core retains Rust 1.85; adapter declares `rust-version = "1.96"` matching tenferro 0.17.0 | `check-tenferro.sh` runs `cargo +1.85.0 check` for core only; the adapter is checked on current stable, and no separate 1.96 toolchain check exists |
 | The caller owns the engines and their pools; the adapter builds neither | adapter has no pool constructor and no Rayon dependency of its own; `TenferroLanes::new` takes the caller's `Vec<CpuEngine>` |
 | One lane per engine, in the caller's order | `each_lane_is_lent_its_own_engine_on_its_own_thread` census over two engines of different worker counts |
 | A lane is never a worker of the engine pool it uses | inside every lane, the engine pool reports `current_thread_index() == None`, and a real `add_read` issued there succeeds rather than returning tenferro's own-pool refusal (the census runs the doubling on every lane, so no lane is skipped) |

@@ -14,10 +14,10 @@ hataori = { path = "../..", features = ["rayon"] }
 mpi-upstream = { package = "mpi", version = "=0.8.1", default-features = false, optional = true }
 # The default `full` feature retains the dtype and operation families that
 # were unconditional in the git dependency.
-tenferro-cpu = "=0.16.0"
+tenferro-cpu = "=0.17.0"
 
 [dev-dependencies]
-tenferro-tensor = "=0.16.0"
+tenferro-tensor = "=0.17.0"
 
 [[example]]
 name = "pmap_lanes_smoke"
