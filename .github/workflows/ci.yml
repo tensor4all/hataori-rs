@@ -105,3 +105,61 @@ jobs:
           sudo apt-get install -y --no-install-recommends libopenmpi-dev openmpi-bin
       - name: Run tenferro engine lane adapter matrix
         run: scripts/check-tenferro.sh
+
+  # Wave 3 single-version rollout (tensor4all/tensor4all-meta#197): run the pinned offline
+  # checker in reporting mode. The tracked Cargo.lock must stay byte-identical.
+  single-version-check:
+    name: single-version check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout consumer
+        id: consumer_checkout
+        uses: actions/checkout@v4
+      - name: Checkout pinned single-version checker and inventory
+        id: meta_checkout
+        if: ${{ !cancelled() && steps.consumer_checkout.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          repository: tensor4all/tensor4all-meta
+          ref: 3058450480866f47f21574bb9eb06527a482f2eb
+          path: .single-version-checker
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Run offline single-version check (reporting)
+        id: run_check
+        if: ${{ !cancelled() && steps.consumer_checkout.outcome == 'success' && steps.meta_checkout.outcome == 'success' }}
+        env:
+          CONSUMER_REPO: ${{ github.repository }}
+          CONSUMER_SHA: ${{ github.sha }}
+          CHECKER_SHA: 3058450480866f47f21574bb9eb06527a482f2eb
+          REPORT_DIR: ${{ runner.temp }}/single-version-report
+        run: |
+          mkdir -p "${REPORT_DIR}"
+          python3 .single-version-checker/scripts/run-single-version-check.py \
+            --repo-root . \
+            --repo "${CONSUMER_REPO}" \
+            --manifest-path Cargo.toml \
+            --inventory .single-version-checker/stack/owned.json \
+            --lock-policy tracked \
+            --config-id manifest-default \
+            --target x86_64-unknown-linux-gnu \
+            --prefetch \
+            --mode reporting \
+            --fail-on-error \
+            --consumer-sha "${CONSUMER_SHA}" \
+            --checker-sha "${CHECKER_SHA}" \
+            --require-pinned-checker-sha \
+            --json-out "${REPORT_DIR}/report.json" \
+            --markdown-out "${REPORT_DIR}/report.md"
+      - name: Upload structured single-version report
+        if: ${{ always() && steps.run_check.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-version-check-report
+          path: ${{ runner.temp }}/single-version-report
+          if-no-files-found: error
+          retention-days: 30
