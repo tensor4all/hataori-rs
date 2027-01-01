@@ -1,20 +1,14 @@
 # AGENTS.md
 
-Before acting, read the latest shared tensor4all agent rules from the
-[`tensor4all-agent-rules`](https://github.com/tensor4all/tensor4all-agent-rules)
-repository online. Start from:
+Before acting, read the latest shared tensor4all agent rules, starting from:
 
-- `https://github.com/tensor4all/tensor4all-agent-rules/blob/main/rules/index.md`
+```bash
+gh api repos/tensor4all/tensor4all-agent-rules/contents/rules/index.md -H 'Accept: application/vnd.github.raw'
+```
 
-If internet access is unavailable or the remote cannot be resolved, use the
-sibling checkout:
-
-- `../tensor4all-agent-rules/rules/index.md`
-
-Load only the common, Rust, performance, numerical, docs, benchmark, or agent
-consumer rule files relevant to the task. If neither source is available,
-continue from this repository's local rules and state that the shared rules
-were unavailable when preparing external-facing work.
+If the command fails, stop and say so. Use the sibling checkout
+`../tensor4all-agent-rules/rules/index.md` only for work without network access.
+Load only the rule files relevant to the task.
 
 Then read the Hataori-specific rules:
 
